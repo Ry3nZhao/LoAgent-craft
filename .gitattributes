@@ -1,0 +1,3 @@
+# LF everywhere, also in a Windows checkout: the shell scripts and the justfile recipes run in
+# Git Bash there, and it does not take CRLF.
+* text=auto eol=lf
