@@ -3,6 +3,7 @@
 # script downloads them, checks them, and packs and signs them on the release machine. No
 # secrets here: nothing is signed or published by this workflow.
 name: Build Craft packages
+run-name: Build ${{ inputs.apps }} at ${{ inputs.ref || github.sha }}
 
 on:
   workflow_dispatch:
