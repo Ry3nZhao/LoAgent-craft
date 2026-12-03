@@ -118,7 +118,12 @@ build_runtime() {
       exit 1
     fi
     if [ "$sum" != "-" ]; then
-      have=$(shasum -a 256 "$CRAFT_FONTS_DIR/$src" | awk '{print $1}')
+      # sha256sum on Linux and Git Bash (the CI's has no shasum), shasum on macOS.
+      if command -v sha256sum >/dev/null; then
+        have=$(sha256sum "$CRAFT_FONTS_DIR/$src" | awk '{print $1}')
+      else
+        have=$(shasum -a 256 "$CRAFT_FONTS_DIR/$src" | awk '{print $1}')
+      fi
       if [ "$have" != "$sum" ]; then
         echo "error: $id: $CRAFT_FONTS_DIR/$src is not the expected file (sha256 $have)" >&2
         exit 1
