@@ -17,18 +17,20 @@ release_paths() {
   win_root=$(cygpath -w "$1")
   # Cargo's home is reached as C:\loagent-cargo, outside the user's directory: a crate that keeps
   # env!("CARGO_MANIFEST_DIR") as a string (PdfCraft's OCR looked for its models in its source
-  # tree) would otherwise name the account, and no --remap-path-prefix reaches env!. Here it is
-  # a junction to Cargo's home (the same directory: nothing is fetched again); the CI sets
-  # CARGO_HOME to that path itself.
-  cargo_link="${SYSTEMDRIVE:-C:}\\loagent-cargo"
+  # tree) would otherwise name the account, and no --remap-path-prefix reaches env!. It is a
+  # junction to Cargo's home (the same directory: nothing is fetched again), here and on the CI.
+  # LOAGENT_CARGO_LINK names another one (a second build beside a running one, on another
+  # Cargo home); it is remapped to ~/.cargo all the same.
+  cargo_link=${LOAGENT_CARGO_LINK:-${SYSTEMDRIVE:-C:}\\loagent-cargo}
   real_cargo_home=$(cygpath -w "${CARGO_HOME:-$HOME/.cargo}")
   if [ "$real_cargo_home" != "$cargo_link" ]; then
     if [ ! -e "$(cygpath -u "$cargo_link")" ]; then
       cmd //c mklink //J "$cargo_link" "$real_cargo_home" >/dev/null \
         || { echo "could not make the junction $cargo_link -> $real_cargo_home" >&2; return 1; }
     fi
-    [ -d "$(cygpath -u "$cargo_link")/registry" ] \
-      || { echo "$cargo_link is not Cargo's home ($real_cargo_home)" >&2; return 1; }
+    # Git Bash resolves a junction like a symbolic link.
+    [ "$(cd "$(cygpath -u "$cargo_link")" && pwd -P)" = "$(cd "$(cygpath -u "$real_cargo_home")" && pwd -P)" ] \
+      || { echo "$cargo_link is not a junction to Cargo's home $real_cargo_home (set LOAGENT_CARGO_LINK to another path)" >&2; return 1; }
   fi
   export CARGO_HOME="$cargo_link"
   remap="--remap-path-prefix=$win_home=~ --remap-path-prefix=$cargo_link=~/.cargo --remap-path-prefix=$win_root=loagent"
