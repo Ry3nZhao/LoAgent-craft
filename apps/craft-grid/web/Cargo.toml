@@ -1,0 +1,43 @@
+[package]
+name = "craft-grid-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "GridCraft's interface in LoAgent's window: its spreadsheet on a canvas, workbooks through loagentd, the agent's calls on the open editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# tools/apps/apps.sh always runs wasm-opt -Oz on it: as rustc leaves it, WebKit's optimizing wasm
+# compiler (JavaScriptCore's OMG tier) runs out of memory on one of its functions once it gets
+# hot, and the page's process dies (docs/design-v3/plan/stage2/embed-office.md).
+[package.metadata.loagent]
+# Translations: compiled into the code (no craft-i18n.rev).
+translations = "builtin"
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+gridcraft-engine = { git = "https://github.com/Ry3nZhao/gridcraft", rev = "a4d025e7789e636f4cbe2f21ae02f5d20751c9ae" }
+gridcraft-mcp = { git = "https://github.com/Ry3nZhao/gridcraft", rev = "a4d025e7789e636f4cbe2f21ae02f5d20751c9ae" }
+gridcraft-ui-egui = { git = "https://github.com/Ry3nZhao/gridcraft", rev = "a4d025e7789e636f4cbe2f21ae02f5d20751c9ae" }
+egui = "0.37"
+# As GridCraft's own web build: WebGPU with the WebGL2 fallback.
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

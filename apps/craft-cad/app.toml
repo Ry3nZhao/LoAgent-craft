@@ -1,0 +1,38 @@
+# CADCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-cad"
+name = "CADCraft"
+version = "0.14.0+8d1bd19"
+host_api = 1
+description = "2D CAD drafting: create, open, edit and save DXF and DWG drawings; lines, arcs, dimensions, layers, blocks; export PDF and SVG"
+
+[backend]
+command = "bin/craft-cad-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "cad"
+hint = "CADCraft"
+# The window's pointer and inspection tools: the open editor is the user's to drive.
+deny = ["ui_inspect", "ui_click"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it. DWG does not open in the browser (CADCraft's
+# web build has no DWG reader), so the window opens DXF only; DWG stays with the headless tools.
+[ui]
+entry = "index.js"
+opens = ["dxf"]
+# What the user sees in the editor; only the open editor can answer it.
+tools = ["screenshot"]
+
+# The CJK font its interface uses (S3-3).
+[requires]
+runtimes = ["craft-runtime"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/cadcraft"
+rev = "8d1bd19ee29aa3a7f7d8730214fa8d6b90a4e7a6"
+license = "MIT OR Apache-2.0"

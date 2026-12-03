@@ -1,0 +1,35 @@
+# VectorCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-vector"
+name = "VectorCraft"
+version = "0.25.1+5470879"
+host_api = 2
+description = "Vector illustration: create, open, edit and save SVG, PDF, EPS and AI-style documents; paths, shapes, text, effects; export"
+
+[backend]
+command = "bin/craft-vector-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "vector"
+hint = "VectorCraft"
+deny = ["ui_inspect", "ui_screenshot", "inspect_ui", "type_text", "answer_dialog", "open_panel", "list_commands", "run_command", "inspect_document"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). It does not take
+# the agent's calls: vectorcraft-mcp does not build for the browser at this commit, so the agent
+# keeps the headless backend (embed-design.md).
+[ui]
+entry = "index.js"
+opens = ["svg", "svgz", "vectorcraft", "eps", "ai"]
+
+# The CJK font its interface uses (S3-3).
+[requires]
+runtimes = ["craft-runtime"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/vectorcraft"
+rev = "5470879a85d0ee0695de0bd8e3fa7a32a88c9590"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,49 @@
+[package]
+name = "craft-deck-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "DeckCraft's interface in LoAgent's window: its editor on a canvas, presentations through loagentd, the agent's calls on the open editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# tools/apps/apps.sh builds the wasm with CRAFT_FONTS_DIR set: deckcraft-fonts embeds its web
+# faces (Inter, BIZ UDPGothic) from a craft-fonts checkout, and without it has none.
+[package.metadata.loagent]
+# Translations: none at the pinned commit (the status bar's "Language" is the proofing language).
+translations = "english"
+craft-fonts = true
+# wasm-opt -Oz always, as the app's own web build (Trunk, data-wasm-opt="z"):
+# smaller, and GridCraft's unoptimized wasm crashed WebKit's optimizing compiler (embed-office.md).
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# The Craft libraries DeckCraft's web app is built on (storytold/craft-libs, at the commit
+# DeckCraft pins): its control channel, file service, UI runtime, settings and font catalog.
+craft = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", features = ["automation", "font-catalog", "platform", "settings", "ui", "window"] }
+deckcraft-engine = { git = "https://github.com/Ry3nZhao/deckcraft", rev = "577ada30b42881c7d296c7792893f0199c61dbc2" }
+deckcraft-fonts = { git = "https://github.com/Ry3nZhao/deckcraft", rev = "577ada30b42881c7d296c7792893f0199c61dbc2" }
+deckcraft-mcp = { git = "https://github.com/Ry3nZhao/deckcraft", rev = "577ada30b42881c7d296c7792893f0199c61dbc2" }
+deckcraft-ui-egui = { git = "https://github.com/Ry3nZhao/deckcraft", rev = "577ada30b42881c7d296c7792893f0199c61dbc2" }
+egui = "0.37"
+# As DeckCraft's own web build: WebGPU with the WebGL2 fallback.
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

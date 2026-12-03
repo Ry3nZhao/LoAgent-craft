@@ -1,0 +1,38 @@
+# WordCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-word"
+name = "WordCraft"
+version = "0.18.1+c8c78e0"
+host_api = 1
+description = "Word processor: create, open, edit and save .docx, .doc, .odt, .rtf, .md, .html and .txt documents; export PDF"
+
+[backend]
+command = "bin/craft-word-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "word"
+hint = "WordCraft"
+# Tools that drive the window (no window in the headless backend; the open editor in LoAgent's
+# window is the user's to drive) and the feature-coverage report.
+deny = ["click", "key", "ui_inspect", "parity"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it.
+[ui]
+entry = "index.js"
+opens = ["docx", "docm", "dotx", "dotm", "doc", "dot", "odt", "rtf"]
+# What the user sees in the editor; only the open editor can answer it.
+tools = ["screenshot"]
+
+# The CJK font its interface uses (S3-3).
+[requires]
+runtimes = ["craft-runtime"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/wordcraft"
+rev = "c8c78e0fab4a7585e62e3f34911bdf60095e5ac2"
+license = "MIT OR Apache-2.0"

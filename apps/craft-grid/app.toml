@@ -1,0 +1,32 @@
+# GridCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-grid"
+name = "GridCraft"
+version = "0.20.0+a4d025e"
+host_api = 1
+description = "Spreadsheets: create, open, edit and save .xlsx workbooks; cells, formulas, formatting, charts; export CSV and PDF"
+
+[backend]
+command = "bin/craft-grid-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "grid"
+hint = "GridCraft"
+deny = []
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it.
+[ui]
+entry = "index.js"
+opens = ["xlsx", "xlsm", "xltx", "xltm", "xls", "xlsb", "ods", "csv", "tsv"]
+# What the user sees in the editor; only the open editor can answer it.
+tools = ["screenshot"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/gridcraft"
+rev = "a4d025e7789e636f4cbe2f21ae02f5d20751c9ae"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,111 @@
+# Builds the Craft app packages for LoAgent on Windows, one job per package, in parallel. Each
+# job's artifact is the staged package (pkg/) with SHA256SUMS and build.json; LoAgent's release
+# script downloads them, checks them, and packs and signs them on the release machine. No
+# secrets here: nothing is signed or published by this workflow.
+name: Build Craft packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: 'Packages to build: "all", or ids separated by commas (craft-grid,craft-pdf)'
+        default: all
+        required: true
+      ref:
+        description: Commit of this repository to build (empty for the branch the run starts on)
+        default: ''
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
+      commit: ${{ steps.plan.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - id: plan
+        env:
+          APPS: ${{ inputs.apps }}
+        run: |
+          all=$(for m in apps/*/app.toml; do basename "$(dirname "$m")"; done)
+          if [ "$APPS" = all ]; then
+            ids=$all
+          else
+            ids=$(printf '%s' "$APPS" | tr ', ' '\n\n' | sed '/^$/d')
+            for id in $ids; do
+              printf '%s\n' "$all" | grep -qxF -- "$id" || { echo "::error::no package $id"; exit 1; }
+            done
+          fi
+          echo "ids=$(printf '%s\n' $ids | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "building $(git rev-parse HEAD): $(echo $ids)"
+
+  build:
+    needs: plan
+    name: ${{ matrix.id }}
+    runs-on: windows-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      ID: ${{ matrix.id }}
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+      - name: Rust (rust-toolchain.toml)
+        run: |
+          rustup toolchain install --no-self-update
+          rustc -V
+      - name: Tools cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.ci-tools
+          key: ci-tools-${{ hashFiles('ci/tools.txt') }}
+      - name: Cargo cache
+        if: hashFiles(format('apps/{0}/Cargo.toml', matrix.id)) != ''
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: apps/${{ matrix.id }} -> ../target
+          key: ${{ matrix.id }}
+          cache-on-failure: true
+      - name: Build
+        run: bash ci/build.sh "$ID" "out/$ID"
+      - name: Summary
+        run: |
+          {
+            echo "### $ID"
+            echo
+            echo '```json'
+            cat "out/$ID/build.json"
+            echo '```'
+            echo
+            echo '<details><summary>SHA-256 of the package files</summary>'
+            echo
+            echo '```'
+            cat "out/$ID/SHA256SUMS"
+            echo '```'
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.id }}
+          path: out/${{ matrix.id }}
+          if-no-files-found: error
+          retention-days: 30

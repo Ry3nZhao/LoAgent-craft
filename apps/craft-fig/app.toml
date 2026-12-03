@@ -1,0 +1,34 @@
+# FigCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-fig"
+name = "FigCraft"
+version = "0.19.0+5360fd0"
+host_api = 1
+description = "Interface design: frames, components, auto layout, vector shapes and text on a canvas; import and export SVG, PNG and PDF"
+
+[backend]
+command = "bin/craft-fig-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "fig"
+hint = "FigCraft"
+deny = ["wait_for_changes", "inspect_ui"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it; `screenshot` with `window` then shows it.
+[ui]
+entry = "index.js"
+opens = ["figcraft"]
+
+# The CJK font its interface uses (S3-3).
+[requires]
+runtimes = ["craft-runtime"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/figcraft"
+rev = "5360fd0786ab741aad7bcb3c80cb3e2bb8907c6c"
+license = "MIT OR Apache-2.0"

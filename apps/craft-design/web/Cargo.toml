@@ -1,0 +1,44 @@
+[package]
+name = "craft-design-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "DesignCraft's interface in LoAgent's window: its editor on a canvas, publications through loagentd, the agent's calls on the open editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# As DesignCraft's release web build: craft-fonts' web faces embedded (BIZ UDPGothic, Noto Sans
+# Georgian), wasm-opt -Oz.
+[package.metadata.loagent]
+# Translations: compiled into the code (no craft-i18n.rev).
+translations = "builtin"
+craft-fonts = true
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+designcraft-engine = { git = "https://github.com/Ry3nZhao/designcraft", rev = "5d68f4a841163c9b5c4e34f0fe80778f0d88d361" }
+designcraft-fonts = { git = "https://github.com/Ry3nZhao/designcraft", rev = "5d68f4a841163c9b5c4e34f0fe80778f0d88d361" }
+designcraft-format = { git = "https://github.com/Ry3nZhao/designcraft", rev = "5d68f4a841163c9b5c4e34f0fe80778f0d88d361" }
+designcraft-mcp = { git = "https://github.com/Ry3nZhao/designcraft", rev = "5d68f4a841163c9b5c4e34f0fe80778f0d88d361" }
+designcraft-ui-egui = { git = "https://github.com/Ry3nZhao/designcraft", rev = "5d68f4a841163c9b5c4e34f0fe80778f0d88d361" }
+egui = "0.37"
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

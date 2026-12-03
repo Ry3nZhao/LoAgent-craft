@@ -1,0 +1,6 @@
+# What tools/apps/apps.sh puts in the package's files/: <path in files/> <path in a craft-fonts
+# checkout (CRAFT_FONTS_DIR)> <sha256, or - for licence texts>.
+fonts/NotoSansCJKsc-Regular.otf	fonts/noto-sans-cjk-sc/NotoSansCJKsc-Regular.otf	2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b
+fonts/NotoSansCJKsc-OFL.txt	fonts/noto-sans-cjk-sc/OFL.txt	-
+fonts/LXGWWenKaiLite-Regular.ttf	fonts/lxgw-wenkai-lite/LXGWWenKaiLite-Regular.ttf	f799a538a3355877e597a0ae04050e897932c9ae7689eb9227c2953c5dd549ea
+fonts/LXGWWenKaiLite-OFL.txt	fonts/lxgw-wenkai-lite/OFL.txt	-

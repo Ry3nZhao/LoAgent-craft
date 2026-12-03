@@ -1,0 +1,46 @@
+[package]
+name = "craft-photo-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "PhotoCraft's interface in LoAgent's window: its editor on a canvas, images through loagentd, the agent's calls on the open editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# As PhotoCraft's own web build (apps/photocraft-web/index.html): the wasm-release profile (copied
+# into the package's Cargo.toml), HEIF decoding (the `heif` feature, on photocraft-codecs below),
+# wasm-opt -Oz. Its web build embeds no craft-fonts (the host serves the CJK face).
+[package.metadata.loagent]
+# Translations: compiled into the code (no craft-i18n.rev).
+translations = "builtin"
+profile = "wasm-release"
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+photocraft-codecs = { package = "craft-image-codecs", git = "https://github.com/storytold/craft-libs", rev = "fe6b443acf3eccaf514064812e6e6bf24257652a", features = ["heif"] }
+photocraft-doc = { git = "https://github.com/Ry3nZhao/photocraft", rev = "01b79958a7b73c3d840b76492069e9635f9f7394" }
+photocraft-engine = { git = "https://github.com/Ry3nZhao/photocraft", rev = "01b79958a7b73c3d840b76492069e9635f9f7394" }
+photocraft-text = { git = "https://github.com/Ry3nZhao/photocraft", rev = "01b79958a7b73c3d840b76492069e9635f9f7394" }
+photocraft-io = { git = "https://github.com/Ry3nZhao/photocraft", rev = "01b79958a7b73c3d840b76492069e9635f9f7394" }
+photocraft-ui-egui = { git = "https://github.com/Ry3nZhao/photocraft", rev = "01b79958a7b73c3d840b76492069e9635f9f7394" }
+egui = "0.37"
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit", "clipboard"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

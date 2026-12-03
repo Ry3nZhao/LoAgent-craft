@@ -1,0 +1,46 @@
+[package]
+name = "craft-word-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "WordCraft's interface in LoAgent's window: its editor on a canvas, documents through loagentd, the agent's calls on the open editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# wasm-opt -Oz always, as for the other interfaces: WebKit's optimizing wasm compiler can run out
+# of memory on an unoptimized module (docs/design-v3/plan/stage2/embed-office.md).
+[package.metadata.loagent]
+# Translations: craft-i18n at the commit upstream pins in craft-i18n.rev (CRAFT_I18N_DIR).
+translations = "craft-i18n"
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# The Craft libraries WordCraft's web app is built on (storytold/craft-libs, at the commit
+# WordCraft pins): its control channel, file service, clipboard and UI runtime.
+craft = { git = "https://github.com/storytold/craft-libs", rev = "d73e274a01408ef433a291a667e6014937d72165", features = ["automation", "platform-appearance", "platform-clipboard", "ui", "window"] }
+wordcraft-engine = { git = "https://github.com/Ry3nZhao/wordcraft", rev = "c8c78e0fab4a7585e62e3f34911bdf60095e5ac2" }
+wordcraft-fonts = { git = "https://github.com/Ry3nZhao/wordcraft", rev = "c8c78e0fab4a7585e62e3f34911bdf60095e5ac2" }
+wordcraft-mcp = { git = "https://github.com/Ry3nZhao/wordcraft", rev = "c8c78e0fab4a7585e62e3f34911bdf60095e5ac2" }
+wordcraft-ui-egui = { git = "https://github.com/Ry3nZhao/wordcraft", rev = "c8c78e0fab4a7585e62e3f34911bdf60095e5ac2" }
+egui = "0.37"
+# As WordCraft's own web build: WebGPU with the WebGL2 fallback.
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

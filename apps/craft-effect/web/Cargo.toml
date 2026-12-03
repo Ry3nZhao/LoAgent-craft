@@ -1,0 +1,48 @@
+[package]
+name = "craft-effect-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "EffectCraft's interface in LoAgent's window: its editor on a canvas, projects and footage through loagentd, the agent's calls on the open editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[package.metadata.loagent]
+# Translations: compiled into the code (about half translated).
+translations = "builtin"
+# wasm-opt -Oz always (EffectCraft's own build uses -O2; -Oz is smaller and what the others use).
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+effectcraft-automation = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+effectcraft-engine = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+effectcraft-export = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+effectcraft-expr = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+effectcraft-host = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+effectcraft-project = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+effectcraft-media = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+effectcraft-ui-egui = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+# EffectCraft's web host as a library: its file table, frame and job workers, audio output. Its
+# wasm entry points (the workers' ones) come along into this module.
+effectcraft-web = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+egui = "0.37"
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window", "Navigator"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

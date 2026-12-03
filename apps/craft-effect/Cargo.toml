@@ -1,0 +1,55 @@
+[package]
+name = "craft-effect-backend"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "LoAgent app package backend: effectcraft's headless MCP session on the app socket"
+
+# Its own workspace: it pins effectcraft's [patch] set and Cargo.lock (tools/apps/pin-craft.py).
+# `web` is the interface (wasm), built by tools/apps/apps.sh.
+[workspace]
+members = ["web"]
+
+[dependencies]
+loagent-app-sdk = { path = "../../core/crates/loagent-app-sdk" }
+effectcraft-automation = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+effectcraft-host = { git = "https://github.com/Ry3nZhao/effectcraft", rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47" }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# --- upstream [patch.crates-io], copied by tools/apps/pin-craft.py ---
+[patch.crates-io]
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.7.2" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.3.0" }
+ecolor = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+emath = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+epaint = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+epaint_default_fonts = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui-winit = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui-wgpu = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_glow = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_extras = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_kittest = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+eframe = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+# Patch a crate only together with the dependency that needs it: an unused patch makes the Nix
+# build, which uses vendored sources, fail (`cargo xtask lock-patches`).
+winit = { git = "https://github.com/Ry3nZhao/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }

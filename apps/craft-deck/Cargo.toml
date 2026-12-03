@@ -1,0 +1,57 @@
+[package]
+name = "craft-deck-backend"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "LoAgent app package backend: deckcraft's headless MCP session on the app socket"
+
+# Its own workspace: it pins deckcraft's [patch] set and Cargo.lock (tools/apps/pin-craft.py).
+# `web` is the interface (wasm), built by tools/apps/apps.sh.
+[workspace]
+members = ["web"]
+
+[dependencies]
+loagent-app-sdk = { path = "../../core/crates/loagent-app-sdk" }
+deckcraft-engine = { git = "https://github.com/Ry3nZhao/deckcraft", rev = "577ada30b42881c7d296c7792893f0199c61dbc2" }
+deckcraft-mcp = { git = "https://github.com/Ry3nZhao/deckcraft", rev = "577ada30b42881c7d296c7792893f0199c61dbc2" }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# --- upstream [patch.crates-io], copied by tools/apps/pin-craft.py ---
+[patch.crates-io]
+# BEGIN port-kit framework overrides
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.8.2" }
+ecolor = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+emath = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+epaint = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+epaint_default_fonts = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui-winit = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui-wgpu = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui_glow = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui_extras = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui_kittest = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui_system_font_provider = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+eframe = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui_demo_lib = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+egui_inspection = { git = "https://github.com/Ry3nZhao/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
+winit = { git = "https://github.com/Ry3nZhao/winit.git", rev = "0dfcec0eb62fda5904137a63a6dd0c3d83295f45" }
+# END port-kit framework overrides

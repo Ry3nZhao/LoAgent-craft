@@ -1,0 +1,46 @@
+[package]
+name = "craft-pdf-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "PdfCraft's interface in LoAgent's window: its editor on a canvas, PDFs opened and saved through loagentd"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# tools/apps/apps.sh builds the wasm with CRAFT_FONTS_DIR set, as PdfCraft's releases do: its font
+# crate embeds the interface faces (BIZ UDPGothic, Arabic, Hebrew, Thai…) from craft-fonts.
+[package.metadata.loagent]
+# Translations: craft-i18n at the commit upstream pins in craft-i18n.rev (CRAFT_I18N_DIR).
+translations = "craft-i18n"
+craft-fonts = true
+# wasm-opt -Oz always, as the app's own web build (Trunk, data-wasm-opt="z"):
+# smaller, and GridCraft's unoptimized wasm crashed WebKit's optimizing compiler (embed-office.md).
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+pdfcraft-ui-egui = { git = "https://github.com/Ry3nZhao/pdfcraft", rev = "4763ef25b55d1302c35e2e4a5d558dc92d14955c" }
+# The framework PdfCraft runs on (its web build's features): the runtime installed on the
+# canvas, the app's host and the browser's file service.
+craft = { git = "https://github.com/storytold/craft-libs", version = "0.1.0", rev = "6afe03f5b6de3c288ddcd3dbf0bb0320a2b20ca8", default-features = false, features = ["platform-browser", "ui", "window"] }
+egui = { version = "0.37", features = ["default_fonts", "monochrome_emoji_fonts"] }
+# As PdfCraft's own web build: WebGL2 through glow.
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "persistence", "accesskit"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

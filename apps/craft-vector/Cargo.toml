@@ -1,0 +1,58 @@
+[package]
+name = "craft-vector-backend"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "LoAgent app package backend: vectorcraft's headless MCP session on the app socket"
+
+# Its own workspace: it pins vectorcraft's [patch] set and Cargo.lock (tools/apps/pin-craft.py).
+# `web` is the interface (wasm), built by tools/apps/apps.sh.
+[workspace]
+members = ["web"]
+
+[dependencies]
+loagent-app-sdk = { path = "../../core/crates/loagent-app-sdk" }
+vectorcraft-engine = { git = "https://github.com/Ry3nZhao/vectorcraft", rev = "5470879a85d0ee0695de0bd8e3fa7a32a88c9590" }
+vectorcraft-mcp = { git = "https://github.com/Ry3nZhao/vectorcraft", rev = "5470879a85d0ee0695de0bd8e3fa7a32a88c9590" }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# --- upstream [patch.crates-io], copied by tools/apps/pin-craft.py ---
+[patch.crates-io]
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "77ade517ecb2a6ad86feb2f9983a098ad5738fc6" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "77ade517ecb2a6ad86feb2f9983a098ad5738fc6" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "77ade517ecb2a6ad86feb2f9983a098ad5738fc6" }
+hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "77ade517ecb2a6ad86feb2f9983a098ad5738fc6" }
+hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "77ade517ecb2a6ad86feb2f9983a098ad5738fc6" }
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "77ade517ecb2a6ad86feb2f9983a098ad5738fc6" }
+linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "77ade517ecb2a6ad86feb2f9983a098ad5738fc6" }
+ecolor = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+emath = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+epaint = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+epaint_default_fonts = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+egui = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+egui-winit = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+egui-wgpu = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+egui_glow = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+egui_extras = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+egui_kittest = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+eframe = { git = "https://github.com/Ry3nZhao/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
+winit = { git = "https://github.com/Ry3nZhao/winit.git", rev = "0dfcec0eb62fda5904137a63a6dd0c3d83295f45" }

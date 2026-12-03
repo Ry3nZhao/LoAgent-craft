@@ -1,0 +1,4 @@
+# The tools ci/build.sh downloads (each checked by its SHA-256), as a local release has them:
+# <name> <version> <sha256 of the archive> <url> <the program inside the archive>
+wasm-bindgen 0.2.129 79e348c169d0c10c0b287647f1e753d0985353ca96800bc29be8f4261baf13e6 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-pc-windows-msvc.tar.gz wasm-bindgen-0.2.129-x86_64-pc-windows-msvc/wasm-bindgen.exe
+binaryen 132 2089428ec98c899b45ee5d00636ddd6e2da8636cc473ef50b165cc25793ef7cb https://github.com/WebAssembly/binaryen/releases/download/version_132/binaryen-version_132-x86_64-windows.tar.gz binaryen-version_132/bin/wasm-opt.exe

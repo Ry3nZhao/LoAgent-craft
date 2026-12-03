@@ -1,0 +1,48 @@
+[package]
+name = "craft-fig-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "FigCraft's interface in LoAgent's window: its editor on a canvas, design files through loagentd, the agent's calls on the open editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# As FigCraft's own web build (apps/figcraft-web: index.html, .cargo/config.toml): the
+# web-release profile (copied into the package's Cargo.toml), wasm SIMD, craft-fonts' Inter and
+# Noto Sans Georgian embedded, wasm-opt -Oz with SIMD (the profile strips the features section).
+[package.metadata.loagent]
+# Translations: compiled into the code (crates/ui-egui/locales).
+translations = "builtin"
+profile = "web-release"
+rustflags = "-Ctarget-feature=+simd128"
+craft-fonts = true
+wasm-opt = true
+wasm-opt-flags = "--enable-simd --enable-bulk-memory-opt"
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+figcraft-engine = { git = "https://github.com/Ry3nZhao/figcraft", rev = "5360fd0786ab741aad7bcb3c80cb3e2bb8907c6c" }
+figcraft-format = { git = "https://github.com/Ry3nZhao/figcraft", rev = "5360fd0786ab741aad7bcb3c80cb3e2bb8907c6c" }
+figcraft-mcp = { git = "https://github.com/Ry3nZhao/figcraft", rev = "5360fd0786ab741aad7bcb3c80cb3e2bb8907c6c" }
+figcraft-text = { git = "https://github.com/Ry3nZhao/figcraft", rev = "5360fd0786ab741aad7bcb3c80cb3e2bb8907c6c" }
+figcraft-ui-egui = { git = "https://github.com/Ry3nZhao/figcraft", rev = "5360fd0786ab741aad7bcb3c80cb3e2bb8907c6c" }
+egui = "0.37"
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

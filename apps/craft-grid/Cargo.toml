@@ -1,0 +1,53 @@
+[package]
+name = "craft-grid-backend"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "LoAgent app package backend: gridcraft's headless MCP session on the app socket"
+
+# Its own workspace: it pins gridcraft's [patch] set and Cargo.lock (tools/apps/pin-craft.py).
+# `web` is the interface (wasm), built by tools/apps/apps.sh.
+[workspace]
+members = ["web"]
+
+[dependencies]
+loagent-app-sdk = { path = "../../core/crates/loagent-app-sdk" }
+gridcraft-mcp = { git = "https://github.com/Ry3nZhao/gridcraft", rev = "a4d025e7789e636f4cbe2f21ae02f5d20751c9ae" }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# --- upstream [patch.crates-io], copied by tools/apps/pin-craft.py ---
+[patch.crates-io]
+ecolor = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+emath = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+epaint = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+epaint_default_fonts = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui-winit = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui-wgpu = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_glow = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_extras = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_kittest = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_system_font_provider = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+eframe = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_demo_lib = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_inspection = { git = "https://github.com/Ry3nZhao/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+winit = { git = "https://github.com/Ry3nZhao/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }

@@ -1,0 +1,35 @@
+# PhotoCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-photo"
+name = "PhotoCraft"
+version = "0.23.1+01b7995"
+host_api = 2
+description = "Raster images: open, edit and save PSD, PNG, JPEG, TIFF and more; layers, adjustments, filters, selections, text; export"
+
+[backend]
+command = "bin/craft-photo-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "photo"
+hint = "PhotoCraft"
+deny = ["control_call", "ui_inspect", "ui_menu_invoke", "ui_pointer", "ui_screenshot", "ui_set"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). It does not take
+# the agent's calls: PhotoCraft's MCP server (photocraft-automation, tokio) does not build for the
+# browser, so the agent keeps the headless backend (embed-design.md).
+[ui]
+entry = "index.js"
+opens = ["psd", "psb", "png", "jpg", "jpeg", "gif", "webp", "tif", "tiff", "bmp", "heic", "heif", "avif", "pcraft", "dng"]
+
+# The CJK font its interface uses (S3-3).
+[requires]
+runtimes = ["craft-runtime"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/photocraft"
+rev = "01b79958a7b73c3d840b76492069e9635f9f7394"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,26 @@
+[package]
+name = "craft-light-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "LightCraft's interface in LoAgent's window: its web app on a canvas (the agent keeps using the headless backend)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[package.metadata.loagent]
+# Translations: compiled into the code (crates/ui-egui/locales).
+translations = "builtin"
+# As LightCraft's own web build (cargo xtask web): the `web` profile (fat LTO, size-optimized
+# except the per-pixel crates) and CRAFT_FONTS_DIR.
+profile = "web"
+craft-fonts = true
+wasm-opt = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# LightCraft's web app as it is: its entry points (start, command, worker_main) are this module's.
+lightcraft-web = { git = "https://github.com/Ry3nZhao/lightcraft", rev = "10b363c536e9966c9cfe870a9922748d1e959f57" }
+
+[lints.rust]
+unsafe_code = "forbid"

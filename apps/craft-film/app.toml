@@ -1,0 +1,33 @@
+# FilmCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-film"
+name = "FilmCraft"
+version = "0.21.0+8f6514c"
+host_api = 1
+description = "Video editing: projects, sequences, clips, titles, effects and audio; import media; export video, audio and images"
+
+[backend]
+command = "bin/craft-film-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "film"
+hint = "FilmCraft"
+# The window is the user's to drive.
+deny = ["ui_click", "ui_control", "ui_drag", "ui_elements", "ui_inspect", "ui_key", "ui_type"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it.
+[ui]
+entry = "index.js"
+opens = ["fcproj"]
+# What the user sees in the editor; only the open editor can answer it.
+tools = ["ui_screenshot"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/filmcraft"
+rev = "8f6514c47114243a64eff5850ad9809413f6e850"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,30 @@
+# EffectCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-effect"
+name = "EffectCraft"
+version = "0.26.0+9dcb887"
+host_api = 1
+description = "Motion graphics and compositing: compositions, layers, keyframes, effects, expressions; render video and images"
+
+[backend]
+command = "bin/craft-effect-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "effect"
+hint = "EffectCraft; file paths must be absolute"
+deny = ["list_commands", "execute_command"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it.
+[ui]
+entry = "index.js"
+opens = ["ecproj"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/effectcraft"
+rev = "9dcb887121559bee7039f2fb4d050d7e6c103e47"
+license = "MIT OR Apache-2.0"

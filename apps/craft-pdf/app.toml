@@ -1,0 +1,30 @@
+# PdfCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-pdf"
+name = "PdfCraft"
+version = "0.23.1+4763ef2"
+host_api = 2
+description = "PDF: open, inspect, extract text, annotate, fill forms, edit, merge and split pages, redact, optimize and save PDF files"
+
+[backend]
+command = "bin/craft-pdf-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "pdf"
+hint = "PdfCraft"
+deny = []
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). It does not take the
+# agent's calls (PdfCraft's MCP server has its own engine session): they stay with the backend.
+[ui]
+entry = "index.js"
+opens = ["pdf"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/pdfcraft"
+rev = "4763ef25b55d1302c35e2e4a5d558dc92d14955c"
+license = "MIT OR Apache-2.0"

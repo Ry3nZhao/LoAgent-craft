@@ -1,0 +1,37 @@
+# DeckCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-deck"
+name = "DeckCraft"
+version = "0.20.0+577ada3"
+host_api = 1
+description = "Presentations: create, open, edit and save .pptx decks; slides, text, shapes, images; export PDF and images"
+
+[backend]
+command = "bin/craft-deck-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "deck"
+hint = "DeckCraft"
+# Any control-channel method, raw (the window is the user's to drive).
+deny = ["call_app"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it.
+[ui]
+entry = "index.js"
+opens = ["pptx", "potx", "ppsx", "deckcraft"]
+# What the user sees in the editor; only the open editor can answer it.
+tools = ["screenshot"]
+
+# The CJK font its interface uses (S3-3).
+[requires]
+runtimes = ["craft-runtime"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/deckcraft"
+rev = "577ada30b42881c7d296c7792893f0199c61dbc2"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,81 @@
+[package]
+name = "craft-fig-backend"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "LoAgent app package backend: figcraft's headless MCP session on the app socket"
+
+# Its own workspace: it pins figcraft's [patch] set and Cargo.lock (tools/apps/pin-craft.py).
+# `web` is the interface (wasm), built by tools/apps/apps.sh.
+[workspace]
+members = ["web"]
+
+[dependencies]
+loagent-app-sdk = { path = "../../core/crates/loagent-app-sdk" }
+figcraft-engine = { git = "https://github.com/Ry3nZhao/figcraft", rev = "5360fd0786ab741aad7bcb3c80cb3e2bb8907c6c" }
+figcraft-mcp = { git = "https://github.com/Ry3nZhao/figcraft", rev = "5360fd0786ab741aad7bcb3c80cb3e2bb8907c6c" }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# The interface's wasm (web/, `profile = "web-release"`) as upstream's web build makes it: copied
+# from upstream's Cargo.toml.
+[profile.web-release]
+inherits = "release"
+# "z", not "s": 1.9 MB smaller (24.0 MiB -> 22.2 MiB after wasm-opt, 0.11.1), back under the gate.
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+debug = false
+strip = true
+panic = "abort"
+
+# The rasteriser's loops run for every pixel of the canvas on the page's one thread: built for
+# speed. (The rest stays "z": the whole build at speed is megabytes over the gate.)
+[profile.web-release.package.tiny-skia]
+opt-level = 3
+[profile.web-release.package.tiny-skia-path]
+opt-level = 3
+[profile.web-release.package.figcraft-render]
+opt-level = "z"
+
+# Keep the complete egui family and native event bridge on reviewed fork commits.
+
+# --- upstream [patch.crates-io], copied by tools/apps/pin-craft.py ---
+[patch.crates-io]
+ecolor = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+emath = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+epaint = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+epaint_default_fonts = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui-winit = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui-wgpu = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui_glow = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui_extras = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui_kittest = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui_system_font_provider = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+eframe = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui_demo_lib = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+egui_inspection = { git = "https://github.com/Ry3nZhao/egui.git", rev = "6121fec2a54fbbb50246b27a59cfcb818e6921f9" }
+winit = { git = "https://github.com/Ry3nZhao/winit.git", rev = "0dfcec0eb62fda5904137a63a6dd0c3d83295f45" }
+
+# craft-libs' vendored krilla 0.8.2: decoded PNGs are capped at 1 GiB and reserved fallibly, and a
+# panic while drawing unwinds without aborting.
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "d45308b704a4c60e3538c38294b911ba6fa514f0" }

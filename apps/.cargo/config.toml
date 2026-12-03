@@ -1,0 +1,4 @@
+# Every app package is its own Cargo workspace (each pins its upstream's [patch] set and
+# Cargo.lock); they share one target directory so common dependencies build once.
+[build]
+target-dir = "target"

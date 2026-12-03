@@ -1,0 +1,46 @@
+[package]
+name = "craft-cad-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "CADCraft's interface in LoAgent's window: its editor on a canvas, drawings through loagentd, the agent's calls on the open editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[package.metadata.loagent]
+# Translations: built in, but the interface refuses Chinese without a CJK font of its own (embed-design.md).
+translations = "english"
+# wasm-opt -Oz always, as the app's own web build (Trunk, data-wasm-opt="z").
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+cadcraft-engine = { git = "https://github.com/Ry3nZhao/cadcraft", rev = "8d1bd19ee29aa3a7f7d8730214fa8d6b90a4e7a6" }
+cadcraft-fonts = { git = "https://github.com/Ry3nZhao/cadcraft", rev = "8d1bd19ee29aa3a7f7d8730214fa8d6b90a4e7a6" }
+cadcraft-io = { git = "https://github.com/Ry3nZhao/cadcraft", rev = "8d1bd19ee29aa3a7f7d8730214fa8d6b90a4e7a6" }
+cadcraft-mcp = { git = "https://github.com/Ry3nZhao/cadcraft", rev = "8d1bd19ee29aa3a7f7d8730214fa8d6b90a4e7a6" }
+cadcraft-ui-egui = { git = "https://github.com/Ry3nZhao/cadcraft", rev = "8d1bd19ee29aa3a7f7d8730214fa8d6b90a4e7a6" }
+egui = "0.37"
+# cadcraft-mcp makes its control token with getrandom 0.4, which needs the browser's crypto here.
+getrandom = { version = "0.4", features = ["wasm_js"] }
+# As CADCraft's own web build: WebGPU with the WebGL2 fallback (no `persistence`: egui's state
+# would go to the window's localStorage, shared with LoAgent).
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

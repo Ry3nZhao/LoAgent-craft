@@ -1,0 +1,33 @@
+# SoundCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-sound"
+name = "SoundCraft"
+version = "0.21.0+bf69b6a"
+host_api = 1
+description = "Audio editing and mixing: tracks, clips, MIDI, effects; import and export WAV, FLAC, MP3 and more"
+
+[backend]
+command = "bin/craft-sound-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "sound"
+hint = "SoundCraft"
+# The window is the user's to drive (parity is a development report).
+deny = ["parity", "ui_inspect", "ui_set", "menu_invoke", "click", "drag", "key"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it.
+[ui]
+entry = "index.js"
+opens = ["scraft", "scraftz"]
+# What the user sees in the editor; only the open editor can answer it.
+tools = ["screenshot"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/soundcraft"
+rev = "bf69b6aa25984460d6535f02c8ce14b3164f6040"
+license = "MIT OR Apache-2.0"

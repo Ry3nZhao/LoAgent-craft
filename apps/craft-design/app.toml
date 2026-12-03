@@ -1,0 +1,37 @@
+# DesignCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-design"
+name = "DesignCraft"
+version = "0.22.0+5d68f4a"
+host_api = 1
+description = "Page layout: create, open, edit and save print and digital publications (IDML, PDF, EPUB); frames, text flow, styles"
+
+[backend]
+command = "bin/craft-design-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "design"
+hint = "DesignCraft"
+# The window's own tools stay with the user; `screenshot` is answered by the open editor ([ui]).
+deny = ["click", "drag", "menu_list", "ui_inspect", "ui_set", "dialog_set", "dialog_confirm", "dialog_cancel"]
+
+# The editor in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). While it is open,
+# the agent's calls for its workspace act on it.
+[ui]
+entry = "index.js"
+opens = ["designcraft", "idml", "indd", "indt"]
+# What the user sees in the editor; only the open editor can answer it.
+tools = ["screenshot"]
+
+# The CJK font its interface uses (S3-3).
+[requires]
+runtimes = ["craft-runtime"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/designcraft"
+rev = "5d68f4a841163c9b5c4e34f0fe80778f0d88d361"
+license = "MIT OR Apache-2.0"

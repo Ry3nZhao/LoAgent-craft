@@ -1,0 +1,48 @@
+[package]
+name = "craft-vector-web"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "VectorCraft's interface in LoAgent's window: its editor on a canvas, illustrations through loagentd"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# As VectorCraft's release web build: craft-fonts' web faces embedded (BIZ UDPGothic, the
+# interface's CJK face; without CRAFT_FONTS_DIR the wasm has no CJK glyphs at all), wasm-opt -Oz.
+[package.metadata.loagent]
+# Translations: compiled into the code (no craft-i18n.rev).
+translations = "builtin"
+craft-fonts = true
+wasm-opt = true
+
+[dependencies]
+craft-web-host = { path = "../../craft-web-host" }
+log = "0.4"
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+vectorcraft-engine = { git = "https://github.com/Ry3nZhao/vectorcraft", rev = "5470879a85d0ee0695de0bd8e3fa7a32a88c9590", features = ["bundled-fonts"] }
+vectorcraft-format = { git = "https://github.com/Ry3nZhao/vectorcraft", rev = "5470879a85d0ee0695de0bd8e3fa7a32a88c9590" }
+vectorcraft-text = { git = "https://github.com/Ry3nZhao/vectorcraft", rev = "5470879a85d0ee0695de0bd8e3fa7a32a88c9590" }
+vectorcraft-ui-egui = { git = "https://github.com/Ry3nZhao/vectorcraft", rev = "5470879a85d0ee0695de0bd8e3fa7a32a88c9590" }
+# The framework VectorCraft's interface runs on (its runtime, host services and file service), at
+# the commit VectorCraft pins.
+craft = { git = "https://github.com/storytold/craft-libs", rev = "77ade517ecb2a6ad86feb2f9983a098ad5738fc6", features = ["ui"] }
+egui = "0.37"
+# Image loaders, as VectorCraft's web build installs them.
+egui_extras = { version = "0.37", default-features = false, features = ["svg"] }
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

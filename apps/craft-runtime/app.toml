@@ -1,0 +1,17 @@
+# The Craft apps' runtime package (design v3 S2-11 / S3-3): the large files several app
+# interfaces share, installed once. loagentd serves them at /runtimes/craft-runtime/<path> and
+# passes their directory to the backends of apps that require it (LOAGENT_RUNTIMES).
+# tools/apps/apps.sh stages files/ from files.tsv.
+id = "craft-runtime"
+name = "Craft 共用资源"
+version = "1.0.0+aced413"
+host_api = 1
+description = "Fonts the Craft apps and the video app share: Noto Sans CJK SC, LXGW WenKai Lite"
+
+[runtime]
+dir = "files"
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/craft-fonts"
+rev = "aced4137c022f1f587624d48e81ec77e1914a9cc"
+license = "OFL-1.1"

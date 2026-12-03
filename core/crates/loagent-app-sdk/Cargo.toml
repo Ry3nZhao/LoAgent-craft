@@ -1,0 +1,19 @@
+[package]
+name = "loagent-app-sdk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "What an app package's backend needs from LoAgent: the launch contract, the manifest and the socket (design v3, V4.6)"
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+toml = "1.1.8"
+ts-rs = { version = "12.0.1", features = ["serde-compat", "serde-json-impl"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tempfile = "3.27.0"

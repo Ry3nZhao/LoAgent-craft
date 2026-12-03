@@ -1,0 +1,32 @@
+# LightCraft as a LoAgent app package (design v3, V4.1 / V4.6).
+id = "craft-light"
+name = "LightCraft"
+version = "0.22.0+10b363c"
+host_api = 2
+description = "Photo library and raw development: import photos into a library, rate and tag, develop raw files, export"
+
+[backend]
+command = "bin/craft-light-backend"
+idle_exit_secs = 600
+
+[tools]
+prefix = "light"
+hint = "LightCraft"
+deny = ["list_commands", "run_command"]
+
+# LightCraft's web app in LoAgent's window (web/, built to ui/ by tools/apps/apps.sh). Its library
+# is the browser's, not the headless backend's: while it is open, the backend sends the agent's
+# commands (`command_run`, `command_batch`) and imports there (host interface 2).
+[ui]
+entry = "index.js"
+# Camera raw only: JPEG, TIFF and the like are PhotoCraft's to open.
+opens = ["dng", "cr2", "cr3", "nef", "arw", "raf", "orf", "rw2"]
+
+[permissions]
+files = "workspace"
+network = false
+
+[upstream]
+repo = "https://github.com/Ry3nZhao/lightcraft"
+rev = "10b363c536e9966c9cfe870a9922748d1e959f57"
+license = "MIT OR Apache-2.0"
